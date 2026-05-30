@@ -1,0 +1,15 @@
+import "reflect-metadata";
+import { NestFactory } from "@nestjs/core";
+import { PRODUCTS } from "@trytrellis-demo/utils";
+import { AppModule } from "./app.module";
+
+async function bootstrap() {
+	const app = await NestFactory.create(AppModule);
+	const origin =
+		process.env.CORS_ORIGIN ?? `http://localhost:${PRODUCTS.consult.webPort}`;
+	app.enableCors({ origin });
+	const port = Number(process.env.PORT ?? PRODUCTS.consult.apiPort);
+	await app.listen(port);
+}
+
+bootstrap();

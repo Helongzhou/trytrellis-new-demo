@@ -1,0 +1,24 @@
+# PR review routing — adjust team handles to match your org.
+
+# Consult product
+/apps/frontend/consult/     @consult-fe
+/apps/backend/consult/      @consult-be
+/packages/contracts-consult/ @consult-be
+/packages/shared/           @platform
+/packages/ai/               @consult-be
+/packages/compliance/       @consult-be
+
+# MCN product
+/apps/frontend/mcn-merchant/ @mcn-fe
+/apps/frontend/mcn-creator/  @mcn-fe
+/apps/backend/mcn/          @mcn-be
+/packages/contracts-mcn/     @mcn-be
+
+# Shared infrastructure (require platform owner review)
+/packages/shared/            @platform
+/packages/database/         @platform
+/packages/auth/             @platform
+/packages/utils/            @platform
+/.github/                   @platform
+/.trellis/                  @platform
+/scripts/                   @platform

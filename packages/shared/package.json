@@ -1,0 +1,23 @@
+{
+	"name": "@trytrellis-demo/shared",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./schemas/invoice": "./src/schemas/invoice.ts",
+		"./types/extraction": "./src/types/extraction-result.ts"
+	},
+	"scripts": {
+		"type-check": "tsc --noEmit",
+		"build": "tsc --noEmit",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"zod": "^3.24.4"
+	},
+	"devDependencies": {
+		"typescript": "^5.8.3",
+		"vitest": "^3.2.4"
+	}
+}

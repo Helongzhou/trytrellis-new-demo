@@ -1,0 +1,29 @@
+packages:
+  frontend-consult:
+    path: apps/frontend/consult
+  backend-consult:
+    path: apps/backend/consult
+  frontend-mcn-merchant:
+    path: apps/frontend/mcn-merchant
+  frontend-mcn-creator:
+    path: apps/frontend/mcn-creator
+  backend-mcn:
+    path: apps/backend/mcn
+  contracts-consult:
+    path: packages/contracts-consult
+  contracts-mcn:
+    path: packages/contracts-mcn
+  shared:
+    path: packages/shared
+  database:
+    path: packages/database
+  auth:
+    path: packages/auth
+  ai:
+    path: packages/ai
+  compliance:
+    path: packages/compliance
+  utils:
+    path: packages/utils
+
+default_package: frontend-consult

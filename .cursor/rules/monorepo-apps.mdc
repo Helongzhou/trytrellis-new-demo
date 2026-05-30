@@ -1,0 +1,42 @@
+---
+description: Monorepo app layout — apps/frontend and apps/backend folder conventions
+globs:
+  - apps/**
+  - packages/**
+alwaysApply: false
+---
+
+# Apps layout
+
+## Structure
+
+```
+apps/
+  frontend/          # Next.js
+    consult/         # @trytrellis-demo/frontend-consult  :3000
+    mcn-merchant/    # @trytrellis-demo/frontend-mcn-merchant :3010
+    mcn-creator/     # @trytrellis-demo/frontend-mcn-creator  :3020
+  backend/           # NestJS
+    consult/         # @trytrellis-demo/backend-consult  :3001
+    mcn/             # @trytrellis-demo/backend-mcn      :3011
+packages/            # shared libraries only
+```
+
+## Naming rules
+
+- Do **not** use `web-` or `api-` folder prefixes under `apps/`
+- Layer is implied by `frontend/` vs `backend/`
+- Package names use `@trytrellis-demo/frontend-*` and `@trytrellis-demo/backend-*`
+
+## Boundaries
+
+- Frontends call backends via HTTP + `packages/contracts-*` only
+- `apps/backend/consult` and `apps/backend/mcn` must not import each other
+- Shared logic belongs in `packages/*` (database, auth, ai, compliance, contracts, utils)
+
+## Commands
+
+- `pnpm dev:consult` — frontend/consult + backend/consult
+- `pnpm dev:mcn` — both MCN frontends + backend/mcn
+
+Full spec: `.trellis/spec/shared/monorepo.md`

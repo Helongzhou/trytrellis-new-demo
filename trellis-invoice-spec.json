@@ -1,0 +1,166 @@
+{
+  "$schema": "https://trytrellis.app/schemas/extraction/v1",
+  "documentType": "enterprise_reimbursement_invoice",
+  "version": "1.0.0",
+  "locale": "zh-CN",
+  "description": "企业报销增值税发票结构化提取规范。与 packages/shared/src/schemas/invoice.ts (Zod) 字段一一对应。",
+  "fields": {
+    "supplierName": {
+      "type": "string",
+      "label": "供应商名称",
+      "description": "发票销方 / 供应商的法定全称，与发票抬头一致",
+      "required": true,
+      "constraints": {
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "extractionHints": [
+        "优先读取发票左上角或「销售方」栏位",
+        "去除多余空格与换行",
+        "不得臆造未出现的公司名"
+      ]
+    },
+    "taxId": {
+      "type": "string",
+      "label": "纳税人识别号",
+      "description": "中国大陆统一社会信用代码或 18 位纳税人识别号",
+      "required": true,
+      "constraints": {
+        "length": 18,
+        "pattern": "^[0-9A-Z]{18}$"
+      },
+      "extractionHints": [
+        "位于销售方信息区域，标注为「纳税人识别号」或「统一社会信用代码」",
+        "仅保留数字与大写字母，去除 `-` 分隔符"
+      ]
+    },
+    "totalAmountWithTax": {
+      "type": "number",
+      "label": "含税总金额",
+      "description": "价税合计金额，单位与 currencyCode 一致",
+      "required": true,
+      "constraints": {
+        "minimum": 0,
+        "decimalPlaces": 2
+      },
+      "extractionHints": [
+        "读取「价税合计（小写）」数值",
+        "忽略「大写」中文金额栏",
+        "必须为阿拉伯数字"
+      ]
+    },
+    "currencyCode": {
+      "type": "string",
+      "label": "货币代码",
+      "description": "ISO 4217 三位大写字母",
+      "required": true,
+      "constraints": {
+        "length": 3,
+        "pattern": "^[A-Z]{3}$",
+        "default": "CNY"
+      },
+      "extractionHints": [
+        "中国境内发票默认 CNY",
+        "外币发票读取明示币种"
+      ]
+    },
+    "lineItems": {
+      "type": "array",
+      "label": "商品明细",
+      "description": "发票货物或应税劳务清单，至少一行",
+      "required": true,
+      "constraints": {
+        "minItems": 1,
+        "maxItems": 500
+      },
+      "itemSchema": {
+        "name": {
+          "type": "string",
+          "label": "明细名称",
+          "required": true,
+          "constraints": { "minLength": 1, "maxLength": 200 }
+        },
+        "unitPrice": {
+          "type": "number",
+          "label": "单价",
+          "required": true,
+          "constraints": { "minimum": 0 }
+        },
+        "quantity": {
+          "type": "number",
+          "label": "数量",
+          "required": true,
+          "constraints": { "exclusiveMinimum": 0 }
+        },
+        "lineTotal": {
+          "type": "number",
+          "label": "行总计",
+          "required": true,
+          "constraints": { "minimum": 0 },
+          "extractionHints": [
+            "行总计应等于 unitPrice × quantity",
+            "若 OCR 仅给出金额列，反推 quantity=1"
+          ]
+        }
+      }
+    },
+    "financialNotes": {
+      "type": "string",
+      "label": "财务备注",
+      "description": "内部财务说明，含敏感信息，落库须加密",
+      "required": false,
+      "sensitive": true,
+      "encryption": "@encrypted",
+      "constraints": { "maxLength": 2000 }
+    },
+    "handlerName": {
+      "type": "string",
+      "label": "经办人",
+      "description": "报销经办人姓名或工号，对外响应须脱敏",
+      "required": false,
+      "sensitive": true,
+      "encryption": "@encrypted",
+      "constraints": { "maxLength": 64 }
+    }
+  },
+  "crossFieldRules": [
+    {
+      "id": "line-items-sum-equals-total",
+      "description": "所有 lineItems.lineTotal 之和必须等于 totalAmountWithTax（允许 ±0.01 浮点误差）",
+      "expression": "abs(sum(lineItems.lineTotal) - totalAmountWithTax) <= 0.01"
+    },
+    {
+      "id": "line-item-arithmetic",
+      "description": "每一行 lineTotal 必须等于 unitPrice × quantity（允许 ±0.01）",
+      "expression": "forall(item in lineItems, abs(item.unitPrice * item.quantity - item.lineTotal) <= 0.01)"
+    }
+  ],
+  "failurePolicy": {
+    "onTimeout": "manual_form",
+    "onSchemaMismatch": "manual_form",
+    "onLowConfidence": {
+      "threshold": 0.75,
+      "action": "manual_form"
+    },
+    "manualFormSchemaRef": "packages/shared/src/schemas/invoice.ts#InvoiceManualFormSchema"
+  },
+  "outputFormat": {
+    "type": "json",
+    "rootObject": {
+      "supplierName": "string",
+      "taxId": "string",
+      "totalAmountWithTax": "number",
+      "currencyCode": "string",
+      "lineItems": [
+        {
+          "name": "string",
+          "unitPrice": "number",
+          "quantity": "number",
+          "lineTotal": "number"
+        }
+      ],
+      "financialNotes": "string?",
+      "handlerName": "string?"
+    }
+  }
+}

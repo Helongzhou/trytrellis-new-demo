@@ -1,0 +1,44 @@
+{
+	"compilerOptions": {
+		"module": "commonjs",
+		"declaration": true,
+		"removeComments": true,
+		"emitDecoratorMetadata": true,
+		"experimentalDecorators": true,
+		"allowSyntheticDefaultImports": true,
+		"target": "ES2022",
+		"sourceMap": true,
+		"outDir": "./dist",
+		"baseUrl": "./",
+		"paths": {
+			"@trytrellis-demo/ai": ["../../../packages/ai/src/index.ts"],
+			"@trytrellis-demo/ai/*": ["../../../packages/ai/src/*"],
+			"@trytrellis-demo/auth": ["../../../packages/auth/src/index.ts"],
+			"@trytrellis-demo/auth/*": ["../../../packages/auth/src/*"],
+			"@trytrellis-demo/compliance": [
+				"../../../packages/compliance/src/index.ts"
+			],
+			"@trytrellis-demo/compliance/*": ["../../../packages/compliance/src/*"],
+			"@trytrellis-demo/contracts-consult": [
+				"../../../packages/contracts-consult/src/index.ts"
+			],
+			"@trytrellis-demo/contracts-consult/*": [
+				"../../../packages/contracts-consult/src/*"
+			],
+			"@trytrellis-demo/shared": ["../../../packages/shared/src/index.ts"],
+			"@trytrellis-demo/shared/*": ["../../../packages/shared/src/*"],
+			"@trytrellis-demo/database": ["../../../packages/database/src/index.ts"],
+			"@trytrellis-demo/database/*": ["../../../packages/database/src/*"],
+			"@trytrellis-demo/utils": ["../../../packages/utils/src/index.ts"]
+		},
+		"incremental": true,
+		"skipLibCheck": true,
+		"strict": true,
+		"forceConsistentCasingInFileNames": true,
+		"noFallthroughCasesInSwitch": true,
+		"esModuleInterop": true,
+		"resolveJsonModule": true
+	},
+	"include": ["src/**/*"],
+	"exclude": ["node_modules", "dist"]
+}

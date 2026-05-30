@@ -1,0 +1,169 @@
+# TryTrellis Demo — 全栈 AI 生产线 Cursor 规范
+
+> **适用范围**：TypeScript Monorepo · NestJS · Next.js App Router · Prisma · Zod · pnpm workspace  
+> **目标**：短周期交付下，保证 AI 提取可降级、LLM 可切换、类型端到端一致、国内合规可审计。
+
+---
+
+## 1. 仓库结构（不可违反）
+
+```
+apps/
+  frontend/*          # Next.js App Router，仅通过 contracts/shared 类型访问 API
+  backend/*           # NestJS 模块化单体；consult / mcn 禁止互相 import
+packages/
+  shared/schemas/*    # ★ Single Source of Truth — 所有实体 Zod Schema 唯一起源
+  contracts-*         # HTTP API 契约（由 shared 推导或 re-export）
+  database            # Prisma Client / 迁移（与 shared 字段对齐）
+```
+
+- **禁止**在 `apps/**` 内复制 Zod Schema；必须从 `@trytrellis-demo/shared` 导入。
+- **`pnpm build` 失败即阻断合并**：前后端字段与 shared 不一致时，TypeScript / Zod 推断必须报错。
+
+---
+
+## 2. TryTrellis 与 AI 提取（防御性兜底）
+
+### 2.1 唯一入口
+
+| ✅ 允许 | ❌ 禁止 |
+|--------|--------|
+| 注入 `TrellisService`，调用 `extractInvoice()` 等封装方法 | Controller / 业务 Service 直接 `fetch` TryTrellis HTTP |
+| 通过 `ILLMProvider` 接口间接调用大模型 | 硬编码 `openai`、`@deepseek/*` 等 SDK |
+| 返回 `ExtractionResult<T>` 联合类型 | 抛未捕获异常到前端 / 返回 `null` 导致白屏 |
+
+### 2.2 Result Pattern（强制）
+
+所有 AI 结构化提取 **必须** 返回：
+
+```typescript
+type ExtractionResult<T> =
+  | { status: "ai"; data: T; confidence?: number; provider: string }
+  | { status: "manual_form"; reason: string; formSchema: ZodSchema; partialData?: Partial<T>; provider: string };
+```
+
+- `status === "ai"` → 前端展示 AI 预填确认 UI  
+- `status === "manual_form"` → 前端 **必须** 用 `formSchema` 渲染手动补录表单，**禁止**空白页或 uncaught error  
+
+### 2.3 降级触发条件（服务端必须 catch）
+
+- TryTrellis / LLM **超时**（默认 30s）
+- HTTP 非 2xx
+- JSON 解析失败
+- **二次 Zod 校验失败**（`InvoiceSchema.safeParse`）
+- 置信度低于 `trellis-invoice-spec.json` 中 `failurePolicy.onLowConfidence.threshold`
+
+降级时返回 `manual_form` + `InvoiceManualFormSchema`（与 shared 同源）。
+
+---
+
+## 3. LLM 双轨策略（REGION）
+
+读取 `process.env.REGION`（构造函数 / Module factory，**非**请求内硬编码）：
+
+| REGION | 底层 Provider | 合规要求 |
+|--------|---------------|----------|
+| `GLOBAL` | `TryTrellisGlobalProvider` / 海外高精度底座 | 按集团 AI 网关规范 |
+| `CN` | `CnCompliantLlmProvider` / 国内备案模型 | **调用前** `desensitizeForCnLlm()` 脱敏手机、身份证；`@encrypted` 字段落库加密 |
+
+- 业务代码 **只依赖** `ILLMProvider`，不得 `if (region) openai...`。
+- 切换 REGION **零代码变更**，仅环境变量。
+
+---
+
+## 4. Single Source of Truth（Zod → 全栈）
+
+`packages/shared/src/schemas/*.ts` 中的 Schema 同时用于：
+
+1. TryTrellis 提取结果的 **服务端二次拦截**
+2. NestJS DTO（`nestjs-zod` / 手动 `safeParse`）
+3. Next.js 表单（`react-hook-form` + `@hookform/resolvers/zod`）
+4. Prisma 模型字段命名与 shared **保持一致**（camelCase）
+
+### 自定义校验示例（发票）
+
+- `taxId`：18 位，`/^[0-9A-Z]{18}$/`
+- `lineItems[].lineTotal === unitPrice × quantity`
+- `sum(lineItems.lineTotal) === totalAmountWithTax`（±0.01）
+
+### 敏感字段
+
+带 `/** @encrypted */` 注释的字段（如 `financialNotes`、`handlerName`）：
+
+- 禁止写入 info/debug 日志明文
+- 落库 AES-GCM；API 默认掩码
+- CN 区域 LLM 输入必须先脱敏
+
+---
+
+## 5. NestJS 后端规范
+
+- **Module**：`TrellisService` 注册在 `AiModule`，`exports: [TrellisService]`
+- **Controller**：只做 HTTP 适配；`extractInvoice` 结果原样 JSON 输出，不吞 `manual_form`
+- **Exception Filter**：AI 链路异常已在 `TrellisService` 内降级，Controller **不应**再 500
+- **Prisma**：Repository 层读写；Schema 变更必须同步 `packages/shared` + 迁移
+
+---
+
+## 6. Next.js 前端规范
+
+```typescript
+const result = await api.extractInvoice(file);
+
+if (result.status === "ai") {
+  return <InvoiceConfirmForm defaultValues={result.data} />;
+}
+return <ManualInvoiceForm schema={result.formSchema} partial={result.partialData} reason={result.reason} />;
+```
+
+- 使用 `@trytrellis-demo/shared` 的 `Invoice` 类型，**禁止**手写重复 interface
+- App Router：Server Action 仅转发到 Nest API，不在 Edge 直接调 TryTrellis
+
+---
+
+## 7. Trellis 任务流（本仓库）
+
+- 新功能：`pnpm trellis:new-feature` → PRD → implement → verify → commit
+- 收工：`pnpm trellis:journal-auto`（中文自动日报）
+- 规范注入：改 `apps/**` 前读 `.trellis/spec/shared/monorepo.md`
+
+---
+
+## 8. 代码生成 / Cursor 行为约束
+
+当 AI 助手生成或修改代码时：
+
+1. **先**检查是否已有 `packages/shared` Schema，有则复用，无则先建 Schema 再写业务
+2. 任何发票 / 报销 / 提取类需求，**必须**同时更新 `trellis-*-spec.json` 与 Zod Schema
+3. 不得生成绕过 `TrellisService` 的 TryTrellis 调用代码
+4. 不得在前端 `catch` 后静默失败；必须渲染 `manual_form` UI
+5. 提交前：`pnpm verify`（lint + type-check + test）
+
+---
+
+## 9. 环境变量清单
+
+| 变量 | 说明 |
+|------|------|
+| `REGION` | `CN` \| `GLOBAL` |
+| `TRELLIS_BASE_URL` | GLOBAL TryTrellis 网关 |
+| `TRELLIS_API_KEY` | TryTrellis 密钥 |
+| `TRELLIS_INVOICE_SPEC_PATH` | 默认 `./trellis-invoice-spec.json` |
+| `CN_LLM_BASE_URL` | 国内 LLM OpenAI-compatible 网关 |
+| `CN_LLM_API_KEY` | 国内 LLM 密钥 |
+| `CN_LLM_MODEL` | 如 `qwen-max` |
+| `DATABASE_URL` | PostgreSQL（Prisma） |
+
+---
+
+## 10. 反模式（Review 必拒）
+
+- ❌ `const openai = new OpenAI()` 出现在 `apps/backend/**/src` 业务目录  
+- ❌ `try { await trellis.fetch(...) } catch { return null }`  
+- ❌ 前端 `Invoice` interface 与 shared 字段不一致  
+- ❌ 仅改 Prisma 不改 shared Zod  
+- ❌ CN 区域将含手机号 OCR 原文直传公网 LLM  
+
+---
+
+*Managed alignment: `packages/shared` · `apps/backend/src/ai/trellis.service.ts` · `trellis-invoice-spec.json`*

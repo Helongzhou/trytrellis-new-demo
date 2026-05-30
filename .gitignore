@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+.next/
+.turbo/
+out/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.DS_Store
+*.log
+
+# Trellis local
+.trellis/.developer
+.trellis/.runtime/
+
+# Testing
+playwright-report/
+test-results/
+coverage/

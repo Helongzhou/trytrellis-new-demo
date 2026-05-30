@@ -1,0 +1,19 @@
+{
+	"name": "@trytrellis-demo/contracts-mcn",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"type-check": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@trytrellis-demo/shared": "workspace:*",
+		"zod": "^3.25.56"
+	},
+	"devDependencies": {
+		"typescript": "^5.8.3"
+	}
+}

@@ -1,0 +1,39 @@
+{
+  "name": "trytrellis-demo",
+  "private": true,
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:consult": "turbo run dev --filter=@trytrellis-demo/frontend-consult --filter=@trytrellis-demo/backend-consult",
+    "dev:mcn": "turbo run dev --filter=@trytrellis-demo/frontend-mcn-merchant --filter=@trytrellis-demo/frontend-mcn-creator --filter=@trytrellis-demo/backend-mcn",
+    "build": "turbo run build",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "type-check": "turbo run type-check",
+    "test": "turbo run test",
+    "prepare": "husky",
+    "trellis:branch-check": "python3 ./.trellis/scripts/enforce-branch-workflow.py",
+    "trellis:new-feature": "bash ./scripts/trellis/new-feature-branch.sh",
+    "docker:db": "docker compose up -d postgres",
+    "db:generate": "pnpm --filter @trytrellis-demo/database db:generate",
+    "db:migrate": "pnpm --filter @trytrellis-demo/database db:migrate",
+    "db:studio": "pnpm --filter @trytrellis-demo/database db:studio",
+    "trellis:verify": "bash ./scripts/trellis/verify.sh",
+    "trellis:daily-collect": "python3 ./.trellis/scripts/daily_journal.py collect",
+    "trellis:journal-check": "python3 ./.trellis/scripts/daily_journal.py check",
+    "trellis:journal-append": "python3 ./.trellis/scripts/daily_journal.py append",
+    "trellis:journal-auto": "python3 ./.trellis/scripts/daily_journal.py auto --replace",
+    "trellis:journal-session": "python3 ./.trellis/scripts/daily_journal.py session",
+    "verify": "pnpm lint && pnpm type-check && pnpm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "husky": "^9.1.7",
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  }
+}

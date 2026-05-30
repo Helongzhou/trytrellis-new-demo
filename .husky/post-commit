@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# 每次 commit 后缓冲一条记录，供 journal auto 汇总（不修改 journal 文件本身）
+python3 ./.trellis/scripts/daily_journal.py log-commit 2>/dev/null || true
