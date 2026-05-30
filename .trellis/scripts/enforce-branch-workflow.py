@@ -4,7 +4,7 @@ Enforce Trellis Plan → Implement → Verify workflow on feature branches.
 
 Usage:
     python3 enforce-branch-workflow.py remind     # post-checkout: print guidance
-    python3 enforce-branch-workflow.py check-push # pre-push: block if workflow incomplete
+    python3 enforce-branch-workflow.py check-push # manual check (optional; not wired to git hook)
 
 Set TRELLIS_SKIP_BRANCH_CHECK=1 to bypass (emergency only).
 """

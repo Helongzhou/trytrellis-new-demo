@@ -112,7 +112,7 @@ pnpm trellis:verify
 
 等价于 `pnpm lint` + `pnpm type-check` + `pnpm test`，并在当前分支绑定的 task 下写入 `.verified`。
 
-3. Commit（Phase 3.4）→ Push（pre-push hook 会检查）
+3. Commit（Phase 3.4）→ Push
 4. `/trellis:finish-work` 归档任务 + 写 journal
 
 ### 5. 每日 Journal（收工同步）
@@ -204,18 +204,17 @@ pnpm trellis:new-feature "商家创建活动" feat/mcn-campaign
 
 | Hook | 行为 |
 |------|------|
-| `pre-commit` | `pnpm lint` + `pnpm type-check`；**advisory** 检查今日 journal 是否已写 |
+| `pre-commit` | affected `lint` + `type-check`；**advisory** 检查今日 journal 是否已写 |
 | `post-checkout` | 切换到 feature 分支时提示当前 Trellis task 状态 |
-| `pre-push` | 阻止 push 若：无绑定 task / 仍在 planning / 无 prd.md / 无 `.verified` |
 
-CI（GitHub Actions）在 PR / main push 上运行：`lint` → `type-check` → `test` → `build`，以及 **advisory** 全员 journal 检查（不失败流水线）。
+CI（GitHub Actions）在 PR / main push 上运行：`lint` → affected 或全量 `type-check` / `test` / `build`，以及 **advisory** 全员 journal 检查（不失败流水线）。
 
 PR 使用 `.github/pull_request_template.md`；代码归属见 `.github/CODEOWNERS`（请把 `@consult-fe` 等替换为真实 GitHub team）。
 
-紧急 bypass（仅本地调试）：
+可选：本地手动跑 Trellis 分支检查（不阻断 push）：
 
 ```bash
-TRELLIS_SKIP_BRANCH_CHECK=1 git push
+pnpm trellis:branch-check check-push
 ```
 
 ---

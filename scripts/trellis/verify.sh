@@ -55,4 +55,4 @@ fi
 
 touch "$TASK_DIR/.verified"
 echo "✓ Marked verified: $TASK_DIR/.verified"
-echo "  Ready to commit and push (pre-push will allow)."
+echo "  Ready to commit and push."

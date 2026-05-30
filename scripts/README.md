@@ -24,12 +24,12 @@
 位于 `.trellis/scripts/`（由 Trellis init 生成）：
 
 - `task.py` — 任务生命周期
-- `enforce-branch-workflow.py` — pre-push / post-checkout
+- `enforce-branch-workflow.py` — post-checkout 提醒；`check-push` 可手动执行
 - `get_context.py` — 包与 spec 上下文
 
-## 分支检查
+## 分支检查（可选，不阻断 push）
 
 ```bash
 pnpm trellis:branch-check remind      # 同 post-checkout
-pnpm trellis:branch-check check-push  # 同 pre-push
+pnpm trellis:branch-check check-push  # 手动检查 task / prd / .verified
 ```
