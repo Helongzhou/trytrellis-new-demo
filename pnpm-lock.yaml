@@ -47,6 +47,9 @@ importers:
       '@trytrellis-demo/database':
         specifier: workspace:*
         version: link:../../../packages/database
+      '@trytrellis-demo/nest-common':
+        specifier: workspace:*
+        version: link:../../../packages/nest-common
       '@trytrellis-demo/shared':
         specifier: workspace:*
         version: link:../../../packages/shared
@@ -105,6 +108,9 @@ importers:
       '@trytrellis-demo/database':
         specifier: workspace:*
         version: link:../../../packages/database
+      '@trytrellis-demo/nest-common':
+        specifier: workspace:*
+        version: link:../../../packages/nest-common
       '@trytrellis-demo/utils':
         specifier: workspace:*
         version: link:../../../packages/utils
@@ -133,12 +139,12 @@ importers:
 
   apps/frontend/consult:
     dependencies:
-      '@hookform/resolvers':
-        specifier: ^5.0.1
-        version: 5.4.0(react-hook-form@7.76.1(react@19.2.6))
       '@trytrellis-demo/contracts-consult':
         specifier: workspace:*
         version: link:../../../packages/contracts-consult
+      '@trytrellis-demo/ui':
+        specifier: workspace:*
+        version: link:../../../packages/ui
       '@trytrellis-demo/utils':
         specifier: workspace:*
         version: link:../../../packages/utils
@@ -151,12 +157,6 @@ importers:
       react-dom:
         specifier: ^19.1.0
         version: 19.2.6(react@19.2.6)
-      react-hook-form:
-        specifier: ^7.56.4
-        version: 7.76.1(react@19.2.6)
-      zod:
-        specifier: ^3.25.56
-        version: 3.25.76
     devDependencies:
       '@types/node':
         specifier: ^22.15.29
@@ -319,6 +319,22 @@ importers:
         specifier: ^5.8.3
         version: 5.9.3
 
+  packages/nest-common:
+    dependencies:
+      '@nestjs/common':
+        specifier: ^11.1.3
+        version: 11.1.24(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@trytrellis-demo/auth':
+        specifier: workspace:*
+        version: link:../auth
+    devDependencies:
+      '@types/express':
+        specifier: ^5.0.3
+        version: 5.0.6
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
+
   packages/shared:
     dependencies:
       zod:
@@ -331,6 +347,34 @@ importers:
       vitest:
         specifier: ^3.2.4
         version: 3.2.4(@types/node@22.19.19)(terser@5.48.0)(tsx@4.22.3)
+
+  packages/ui:
+    dependencies:
+      '@hookform/resolvers':
+        specifier: ^5.0.1
+        version: 5.4.0(react-hook-form@7.76.1(react@19.2.6))
+      '@trytrellis-demo/shared':
+        specifier: workspace:*
+        version: link:../shared
+      react:
+        specifier: ^19.0.0
+        version: 19.2.6
+      react-dom:
+        specifier: ^19.0.0
+        version: 19.2.6(react@19.2.6)
+      react-hook-form:
+        specifier: ^7.56.4
+        version: 7.76.1(react@19.2.6)
+      zod:
+        specifier: ^3.25.56
+        version: 3.25.76
+    devDependencies:
+      '@types/react':
+        specifier: ^19.1.6
+        version: 19.2.15
+      typescript:
+        specifier: ^5.8.3
+        version: 5.9.3
 
   packages/utils:
     devDependencies:

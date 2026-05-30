@@ -16,6 +16,8 @@
 
 # Shared infrastructure (require platform owner review)
 /packages/shared/            @platform
+/packages/ui/                @platform
+/packages/nest-common/       @platform
 /packages/database/         @platform
 /packages/auth/             @platform
 /packages/utils/            @platform

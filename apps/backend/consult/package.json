@@ -18,6 +18,7 @@
 		"@trytrellis-demo/compliance": "workspace:*",
 		"@trytrellis-demo/contracts-consult": "workspace:*",
 		"@trytrellis-demo/database": "workspace:*",
+		"@trytrellis-demo/nest-common": "workspace:*",
 		"@trytrellis-demo/shared": "workspace:*",
 		"@trytrellis-demo/utils": "workspace:*",
 		"reflect-metadata": "^0.2.2",

@@ -13,13 +13,17 @@
 | `ai` | AI 提供商抽象（mock / 母公司网关） | [README](./ai/README.md) |
 | `compliance` | 问诊免责声明 + 审计日志 | [README](./compliance/README.md) |
 | `utils` | 端口、产品名等常量 | [README](./utils/README.md) |
+| `shared` | Zod Schema 单源（invoice、ExtractionResult 等） | [README](./shared/README.md) |
+| `ui` | 共享 React 组件（AI 确认面板、手动表单） | [README](./ui/README.md) |
+| `nest-common` | Nest 横切（ExceptionFilter、ValidationPipe、JwtAuthGuard） | — |
 
 ## 使用原则
 
-1. **contracts-***：API 类型的唯一来源；改接口先改 schema
+1. **shared + contracts-***：`shared` 为 Zod SSOT；contracts 仅 re-export + 产品 API 面
 2. **database**：表结构按 PostgreSQL schema 分产品（`consult.*` / `mcn.*`）
 3. **auth / ai / compliance**：框架无关，Nest 与 Next 均可 import
-4. 禁止在 packages 里写 UI 或 Nest Controller
+4. **ui**：仅 React 组件；**nest-common**：仅 Nest 横切，不含业务逻辑
+5. 禁止在 packages 里写 Nest Controller 或页面路由
 
 ## 测试
 

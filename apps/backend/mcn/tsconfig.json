@@ -23,6 +23,9 @@
 			"@trytrellis-demo/shared/*": ["../../../packages/shared/src/*"],
 			"@trytrellis-demo/database": ["../../../packages/database/src/index.ts"],
 			"@trytrellis-demo/database/*": ["../../../packages/database/src/*"],
+			"@trytrellis-demo/nest-common": [
+				"../../../packages/nest-common/src/index.ts"
+			],
 			"@trytrellis-demo/utils": ["../../../packages/utils/src/index.ts"]
 		},
 		"incremental": true,

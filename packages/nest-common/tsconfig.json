@@ -1,0 +1,18 @@
+{
+	"compilerOptions": {
+		"target": "ES2022",
+		"module": "commonjs",
+		"moduleResolution": "node",
+		"experimentalDecorators": true,
+		"emitDecoratorMetadata": true,
+		"strict": true,
+		"skipLibCheck": true,
+		"noEmit": true,
+		"esModuleInterop": true,
+		"paths": {
+			"@trytrellis-demo/auth": ["../auth/src/index.ts"],
+			"@trytrellis-demo/auth/*": ["../auth/src/*"]
+		}
+	},
+	"include": ["src/**/*"]
+}

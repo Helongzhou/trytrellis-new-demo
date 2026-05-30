@@ -1,184 +1,16 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import {
 	type ExtractInvoiceResponse,
 	type Invoice,
-	InvoiceManualFormSchema,
 } from "@trytrellis-demo/contracts-consult";
+import { AiConfirmPanel, InvoiceManualForm } from "@trytrellis-demo/ui";
 import { PRODUCTS } from "@trytrellis-demo/utils";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import type { z } from "zod";
 
 const API_URL =
 	process.env.NEXT_PUBLIC_API_URL ??
 	`http://localhost:${PRODUCTS.consult.apiPort}`;
-
-type ManualFormValues = z.infer<typeof InvoiceManualFormSchema>;
-
-const emptyLineItem = {
-	name: "",
-	unitPrice: 0,
-	quantity: 1,
-	lineTotal: 0,
-};
-
-function AiConfirmPanel({
-	data,
-	provider,
-	confidence,
-	onConfirm,
-	onReject,
-}: {
-	data: Invoice;
-	provider: string;
-	confidence?: number;
-	onConfirm: () => void;
-	onReject: () => void;
-}) {
-	return (
-		<div
-			style={{
-				border: "1px solid #22c55e",
-				borderRadius: "8px",
-				padding: "1rem",
-				background: "#f0fdf4",
-			}}
-		>
-			<h3>AI 提取成功 — 请确认</h3>
-			<p style={{ color: "#64748b", fontSize: "0.875rem" }}>
-				Provider: {provider}
-				{confidence !== undefined
-					? ` · 置信度 ${(confidence * 100).toFixed(0)}%`
-					: ""}
-			</p>
-			<pre
-				style={{
-					background: "#fff",
-					padding: "0.75rem",
-					borderRadius: "6px",
-					overflow: "auto",
-					fontSize: "0.8125rem",
-				}}
-			>
-				{JSON.stringify(data, null, 2)}
-			</pre>
-			<div style={{ display: "flex", gap: "0.5rem", marginTop: "0.75rem" }}>
-				<button type="button" onClick={onConfirm}>
-					确认提交
-				</button>
-				<button type="button" onClick={onReject}>
-					不对，手动修改
-				</button>
-			</div>
-		</div>
-	);
-}
-
-function ManualFormPanel({
-	reason,
-	defaultValues,
-	onSubmit,
-}: {
-	reason: string;
-	defaultValues?: Partial<ManualFormValues>;
-	onSubmit: (values: ManualFormValues) => void;
-}) {
-	const {
-		register,
-		handleSubmit,
-		formState: { errors },
-	} = useForm<ManualFormValues>({
-		resolver: zodResolver(InvoiceManualFormSchema),
-		defaultValues: {
-			supplierName: defaultValues?.supplierName ?? "",
-			taxId: defaultValues?.taxId ?? "",
-			totalAmountWithTax: defaultValues?.totalAmountWithTax ?? 0,
-			currencyCode: defaultValues?.currencyCode ?? "CNY",
-			lineItems: defaultValues?.lineItems ?? [emptyLineItem],
-			financialNotes: defaultValues?.financialNotes ?? "",
-			handlerName: defaultValues?.handlerName ?? "",
-		},
-	});
-
-	return (
-		<div
-			style={{
-				border: "1px solid #f59e0b",
-				borderRadius: "8px",
-				padding: "1rem",
-				background: "#fffbeb",
-			}}
-		>
-			<h3>手动补录发票</h3>
-			<p style={{ color: "#92400e", fontSize: "0.875rem" }}>{reason}</p>
-			<form
-				onSubmit={handleSubmit(onSubmit)}
-				style={{ display: "grid", gap: "0.75rem" }}
-			>
-				<label>
-					供应商名称
-					<input
-						{...register("supplierName")}
-						style={{ display: "block", width: "100%" }}
-					/>
-					{errors.supplierName && (
-						<span style={{ color: "crimson" }}>
-							{errors.supplierName.message}
-						</span>
-					)}
-				</label>
-				<label>
-					税号（18 位）
-					<input
-						{...register("taxId")}
-						style={{ display: "block", width: "100%" }}
-					/>
-					{errors.taxId && (
-						<span style={{ color: "crimson" }}>{errors.taxId.message}</span>
-					)}
-				</label>
-				<label>
-					含税总金额
-					<input
-						type="number"
-						step="0.01"
-						{...register("totalAmountWithTax", { valueAsNumber: true })}
-						style={{ display: "block", width: "100%" }}
-					/>
-				</label>
-				<label>
-					货币
-					<input
-						{...register("currencyCode")}
-						style={{ display: "block", width: "100%" }}
-					/>
-				</label>
-				<fieldset>
-					<legend>商品明细（首行）</legend>
-					<input placeholder="名称" {...register("lineItems.0.name")} />
-					<input
-						type="number"
-						placeholder="单价"
-						{...register("lineItems.0.unitPrice", { valueAsNumber: true })}
-					/>
-					<input
-						type="number"
-						placeholder="数量"
-						{...register("lineItems.0.quantity", { valueAsNumber: true })}
-					/>
-					<input
-						type="number"
-						placeholder="行总计"
-						{...register("lineItems.0.lineTotal", { valueAsNumber: true })}
-					/>
-				</fieldset>
-				<button type="submit">提交补录</button>
-			</form>
-		</div>
-	);
-}
 
 export function InvoiceExtractDemo() {
 	const [rawContent, setRawContent] = useState(
@@ -252,6 +84,7 @@ export function InvoiceExtractDemo() {
 				<div style={{ marginTop: "1rem" }}>
 					{response.status === "ai" && !forceManual ? (
 						<AiConfirmPanel
+							title="AI 提取成功 — 请确认"
 							data={response.data}
 							provider={response.provider}
 							confidence={response.confidence}
@@ -259,7 +92,7 @@ export function InvoiceExtractDemo() {
 							onReject={() => setForceManual(true)}
 						/>
 					) : (
-						<ManualFormPanel
+						<InvoiceManualForm
 							reason={
 								response.status === "manual_form"
 									? response.reason

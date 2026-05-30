@@ -1,10 +1,12 @@
 import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
+import { configureNestApp } from "@trytrellis-demo/nest-common";
 import { PRODUCTS } from "@trytrellis-demo/utils";
 import { AppModule } from "./app.module";
 
 async function bootstrap() {
 	const app = await NestFactory.create(AppModule);
+	configureNestApp(app);
 	const defaultOrigins = [
 		`http://localhost:${PRODUCTS.mcn.merchantPort}`,
 		`http://localhost:${PRODUCTS.mcn.creatorPort}`,

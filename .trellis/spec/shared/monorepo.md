@@ -11,6 +11,8 @@
 | **`contracts-consult`** | 问诊 API 契约（**re-export** `@trytrellis-demo/shared`） | `frontend/consult`、`backend/consult` |
 | **`contracts-mcn`** | MCN API 契约（re-export shared + MCN 专有类型） | `frontend/mcn-*`、`backend/mcn` |
 | **`shared`** | ★ **Zod Schema 单源真理**（health、invoice、ExtractionResult 等） | contracts-*、backend、frontend |
+| **`ui`** | 共享 React 组件（`AiConfirmPanel`、`InvoiceManualForm`） | 所有 frontend |
+| **`nest-common`** | Nest 横切（ExceptionFilter、ValidationPipe、JwtAuthGuard） | backend/consult、backend/mcn |
 | **`database`** | PostgreSQL + Drizzle，按 schema 分产品（`consult.*` / `mcn.*`） | 两个 API |
 | **`auth`** | Argon2 密码 + JWT（jose），Nest/Next 共用 | 两个 API |
 | **`ai`** | AI 提供商抽象（默认 mock，生产接母公司网关） | 主要 `backend/consult` |

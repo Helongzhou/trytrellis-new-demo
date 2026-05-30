@@ -15,6 +15,7 @@
 		"@trytrellis-demo/auth": "workspace:*",
 		"@trytrellis-demo/contracts-mcn": "workspace:*",
 		"@trytrellis-demo/database": "workspace:*",
+		"@trytrellis-demo/nest-common": "workspace:*",
 		"@trytrellis-demo/utils": "workspace:*",
 		"reflect-metadata": "^0.2.2",
 		"rxjs": "^7.8.2"

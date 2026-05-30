@@ -9,6 +9,11 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # 启用 Turbo Remote Cache（在 GitHub Secrets 配置 TURBO_TOKEN / TURBO_TEAM）
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -17,6 +22,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -35,14 +42,15 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Type check
-        run: pnpm type-check
-
-      - name: Test
-        run: pnpm test
-
-      - name: Build
-        run: pnpm build
+      - name: Type check, test, build
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "Running affected packages only (PR vs origin/main)"
+            pnpm turbo run type-check test build --filter=...[origin/main]
+          else
+            echo "Running full monorepo (push to main)"
+            pnpm turbo run type-check test build
+          fi
 
       - name: Daily journal check (advisory)
         run: python3 ./.trellis/scripts/daily_journal.py check --all

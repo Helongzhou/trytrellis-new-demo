@@ -28,7 +28,8 @@
     "trellis:journal-append": "python3 ./.trellis/scripts/daily_journal.py append",
     "trellis:journal-auto": "python3 ./.trellis/scripts/daily_journal.py auto --replace",
     "trellis:journal-session": "python3 ./.trellis/scripts/daily_journal.py session",
-    "verify": "pnpm lint && pnpm type-check && pnpm test"
+    "verify": "pnpm lint && pnpm type-check && pnpm test",
+    "ci:affected": "bash ./scripts/ci-affected.sh"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.0.0",

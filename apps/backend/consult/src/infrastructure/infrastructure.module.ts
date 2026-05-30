@@ -6,11 +6,12 @@ import {
 	NoopAuditRecorder,
 } from "@trytrellis-demo/compliance";
 import { createDatabase, type Database } from "@trytrellis-demo/database";
+import { AUTH_CONFIG } from "@trytrellis-demo/nest-common";
 
+export { AUTH_CONFIG };
 export const DATABASE = Symbol("DATABASE");
 export const AI_PROVIDER = Symbol("AI_PROVIDER");
 export const AUDIT_RECORDER = Symbol("AUDIT_RECORDER");
-export const AUTH_CONFIG = Symbol("AUTH_CONFIG");
 
 @Global()
 @Module({

@@ -15,6 +15,10 @@ packages:
     path: packages/contracts-mcn
   shared:
     path: packages/shared
+  ui:
+    path: packages/ui
+  nest-common:
+    path: packages/nest-common
   database:
     path: packages/database
   auth:
