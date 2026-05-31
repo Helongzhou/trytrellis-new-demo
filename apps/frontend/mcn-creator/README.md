@@ -1,36 +1,58 @@
-# frontend/mcn-creator — MCN 达人端
+# frontend/mcn-creator — MCN 达人端（Taro）
 
-Next.js 应用，医疗 MCN 平台的 **达人/创作者** 门户（接单、内容、结算等）。
+**Taro 4** 跨端应用：v1 交付 **微信小程序 + H5**，共用 `backend/mcn` API。
 
 ## 信息
 
 | 项 | 值 |
 |----|-----|
 | 包名 | `@trytrellis-demo/frontend-mcn-creator` |
-| 端口 | 3020 |
+| H5 端口 | 3020 |
 | 后端 | `apps/backend/mcn` (:3011) |
 | 类型包 | `@trytrellis-demo/contracts-mcn` |
 
 ## 本地运行
 
 ```bash
-cp .env.example .env.local
-pnpm dev                     # 或在根目录 pnpm dev:mcn
+# H5 开发（默认）
+pnpm --filter @trytrellis-demo/frontend-mcn-creator dev
+# 或根目录
+pnpm dev:mcn
+
+# 微信小程序
+pnpm dev:mcn:weapp
+# 微信开发者工具打开 apps/frontend/mcn-creator/dist/weapp
 ```
+
+## 构建
+
+```bash
+pnpm --filter @trytrellis-demo/frontend-mcn-creator build:h5
+pnpm --filter @trytrellis-demo/frontend-mcn-creator build:weapp
+```
+
+## 环境变量
+
+| 变量 | 说明 |
+|------|------|
+| `TARO_APP_API_URL` | 后端 API 基址（默认 `http://localhost:3011`） |
 
 ## 目录
 
 ```
 src/
-  app/
-  modules/       达人业务模块（按需添加）
+  pages/index/     达人首页（四态）
+  pages/login/     登录（微信 / H5 dev）
+  services/        http + auth
+config/            Taro 配置
 ```
 
-## 开发注意
+## 注意
 
-- 与 `mcn-merchant` 共用 backend/mcn，通过 JWT `role: creator` 区分
-- 不要把商家端与达人端拆成两个 Nest 应用
+- React **18.3**（与全仓 React 19 隔离）
+- **禁止**引用 `@trytrellis-demo/ui`（DOM 组件）
+- 小程序登录需 backend `WECHAT_*` 或 `WECHAT_MOCK=success`
 
-## 相关规范
+## 规范
 
 - `.trellis/spec/mcn/index.md`

@@ -7,13 +7,15 @@
 		".": "./src/index.ts"
 	},
 	"scripts": {
-		"type-check": "tsc --noEmit"
+		"type-check": "tsc --noEmit",
+		"test": "vitest run"
 	},
 	"dependencies": {
 		"@trytrellis-demo/shared": "workspace:*",
 		"zod": "^3.25.56"
 	},
 	"devDependencies": {
-		"typescript": "^5.8.3"
+		"typescript": "^5.8.3",
+		"vitest": "^3.2.4"
 	}
 }

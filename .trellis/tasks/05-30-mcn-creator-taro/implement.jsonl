@@ -1,0 +1,11 @@
+{"file": ".trellis/tasks/05-30-mcn-creator-taro/prd.md", "reason": "Requirements and acceptance criteria"}
+{"file": ".trellis/tasks/05-30-mcn-creator-taro/research/architecture.md", "reason": "Integration map and module layout"}
+{"file": ".trellis/tasks/05-30-mcn-creator-taro/research/v1-user-journey.md", "reason": "Happy path and failure flows"}
+{"file": ".trellis/tasks/05-30-mcn-creator-taro/research/v1-auth.md", "reason": "Login API, JWT, WeChat code2Session"}
+{"file": ".trellis/tasks/05-30-mcn-creator-taro/research/v1-homepage.md", "reason": "Four-state UI and component tree"}
+{"file": ".trellis/spec/mcn/index.md", "reason": "MCN product boundaries and RBAC"}
+{"file": ".trellis/spec/shared/monorepo.md", "reason": "Monorepo package rules and ports"}
+{"file": ".trellis/spec/backend/nest-modules.md", "reason": "Nest module conventions"}
+{"file": ".trellis/spec/backend/authentication.md", "reason": "JWT payload and auth package usage"}
+{"file": ".trellis/spec/backend/database.md", "reason": "Drizzle migration patterns"}
+{"file": ".trellis/spec/frontend/api-integration.md", "reason": "Frontend API fetch conventions"}

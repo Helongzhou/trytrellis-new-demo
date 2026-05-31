@@ -6,10 +6,10 @@
 
 ```
 apps/
-├── frontend/          Next.js 15（App Router）
-│   ├── consult/       问诊 C 端          :3000
-│   ├── mcn-merchant/  MCN 商家端        :3010
-│   └── mcn-creator/   MCN 达人端        :3020
+├── frontend/
+│   ├── consult/       问诊 C 端（Next.js）     :3000
+│   ├── mcn-merchant/  MCN 商家端（Next.js）   :3010
+│   └── mcn-creator/   MCN 达人端（Taro 4）    :3020
 └── backend/           NestJS 11
     ├── consult/       问诊 API           :3001
     └── mcn/           MCN API（双端共用） :3011
@@ -25,7 +25,8 @@ apps/
 | 命令 | 启动 |
 |------|------|
 | `pnpm dev:consult` | frontend/consult + backend/consult |
-| `pnpm dev:mcn` | 两个 MCN 前端 + backend/mcn |
+| `pnpm dev:mcn` | MCN 商家 Next + 达人 Taro H5 + backend/mcn |
+| `pnpm dev:mcn:weapp` | 达人微信小程序 watch（独立） |
 | `pnpm dev` | 全部 5 个 app |
 
 ## 边界

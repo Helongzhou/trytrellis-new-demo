@@ -6,7 +6,12 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": ["apps/**", "packages/**", "scripts/**"]
+		"includes": [
+			"apps/**",
+			"packages/**",
+			"scripts/**",
+			"!!**/apps/frontend/mcn-creator/src/index.html"
+		]
 	},
 	"formatter": {
 		"indentStyle": "tab"

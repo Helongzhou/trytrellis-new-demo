@@ -1,0 +1,76 @@
+page {
+	background: #f8fafc;
+	font-family: system-ui, -apple-system, sans-serif;
+}
+
+.container {
+	padding: 32px;
+}
+
+.title {
+	font-size: 40px;
+	font-weight: 600;
+	margin-bottom: 16px;
+}
+
+.subtitle {
+	font-size: 28px;
+	color: #64748b;
+	margin-bottom: 32px;
+}
+
+.card {
+	background: #fff;
+	border-radius: 16px;
+	padding: 32px;
+	margin-bottom: 24px;
+}
+
+.btn-primary {
+	background: #2563eb;
+	color: #fff;
+	border-radius: 12px;
+	font-size: 32px;
+}
+
+.btn-secondary {
+	background: #e2e8f0;
+	color: #334155;
+	border-radius: 12px;
+	font-size: 28px;
+	margin-top: 16px;
+}
+
+.error-text {
+	color: #dc2626;
+	font-size: 28px;
+}
+
+.empty-title {
+	font-size: 32px;
+	font-weight: 500;
+	color: #334155;
+}
+
+.empty-subtitle {
+	font-size: 26px;
+	color: #94a3b8;
+	margin-top: 8px;
+}
+
+.profile-name {
+	font-size: 36px;
+	font-weight: 600;
+}
+
+.profile-role {
+	font-size: 24px;
+	color: #64748b;
+	margin-top: 8px;
+}
+
+.debug {
+	font-size: 22px;
+	color: #94a3b8;
+	margin-top: 24px;
+}

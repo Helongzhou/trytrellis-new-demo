@@ -16,7 +16,7 @@
 |---------|------|
 | Nest health | `apps/backend/mcn/src/health/` |
 | Merchant UI | `apps/frontend/mcn-merchant/src/app/page.tsx` |
-| Creator UI | `apps/frontend/mcn-creator/src/app/page.tsx` |
+| Creator UI | `apps/frontend/mcn-creator/src/pages/index/index.tsx` |
 | Contract + roles | `packages/contracts-mcn/src/health.ts` |
 
 ## Shared

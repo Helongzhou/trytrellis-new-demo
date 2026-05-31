@@ -10,6 +10,7 @@
     "dev": "turbo run dev",
     "dev:consult": "turbo run dev --filter=@trytrellis-demo/frontend-consult --filter=@trytrellis-demo/backend-consult",
     "dev:mcn": "turbo run dev --filter=@trytrellis-demo/frontend-mcn-merchant --filter=@trytrellis-demo/frontend-mcn-creator --filter=@trytrellis-demo/backend-mcn",
+    "dev:mcn:weapp": "pnpm --filter @trytrellis-demo/frontend-mcn-creator dev:weapp",
     "build": "turbo run build",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
@@ -36,5 +37,16 @@
     "husky": "^9.1.7",
     "turbo": "^2.5.4",
     "typescript": "^5.8.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@nestjs/core",
+      "@parcel/watcher",
+      "@swc/core",
+      "@tarojs/binding",
+      "esbuild",
+      "core-js",
+      "core-js-pure"
+    ]
   }
 }

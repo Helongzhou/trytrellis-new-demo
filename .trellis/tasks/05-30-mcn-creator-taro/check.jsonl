@@ -1,0 +1,7 @@
+{"file": ".trellis/tasks/05-30-mcn-creator-taro/prd.md", "reason": "Verify all acceptance criteria met"}
+{"file": ".trellis/tasks/05-30-mcn-creator-taro/research/coverage-map.md", "reason": "Every feature has an owner"}
+{"file": ".trellis/tasks/05-30-mcn-creator-taro/research/v1-user-journey.md", "reason": "All non-happy paths handled"}
+{"file": ".trellis/tasks/05-30-mcn-creator-taro/research/v1-auth.md", "reason": "Auth contracts and error codes"}
+{"file": ".trellis/tasks/05-30-mcn-creator-taro/research/v1-homepage.md", "reason": "Four UI states per view"}
+{"file": ".trellis/spec/mcn/index.md", "reason": "MCN spec compliance"}
+{"file": ".trellis/spec/shared/monorepo.md", "reason": "No cross-product import violations"}

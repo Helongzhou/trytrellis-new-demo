@@ -21,7 +21,7 @@
 | Layer | Path |
 |-------|------|
 | 商家端 | `apps/frontend/mcn-merchant/src/` |
-| 达人端 | `apps/frontend/mcn-creator/src/` |
+| 达人端（Taro 4 · weapp + H5） | `apps/frontend/mcn-creator/src/` |
 | Shared API | `apps/backend/mcn/src/<module>/` |
 | Shared types | `packages/contracts-mcn/src/` |
 
@@ -70,7 +70,7 @@ Curate `implement.jsonl` with:
 | Pattern | File |
 |---------|------|
 | Merchant UI | `apps/frontend/mcn-merchant/src/app/page.tsx` |
-| Creator UI | `apps/frontend/mcn-creator/src/app/page.tsx` |
+| Creator UI | `apps/frontend/mcn-creator/src/pages/` |
 | Shared API | `apps/backend/mcn/src/health/` |
 | Role enum | `packages/contracts-mcn/src/health.ts` |
 | Ports | `packages/utils/src/index.ts` → `PRODUCTS.mcn` |
